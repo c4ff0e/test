@@ -18,22 +18,44 @@ services:
       start_period: 20s
 
   backend:
-    profiles: ["app"]
     build: ./backend
     depends_on:
       db:
         condition: service_healthy
     environment:
-      HOST: 0.0.0.0
-      PORT: ${PORT:-8000}
-      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      BACKEND_HOST: 0.0.0.0
+      BACKEND_PORT: ${BACKEND_PORT:?Set BACKEND_PORT in .env}
+      BACKEND_CORS_ORIGINS: ${BACKEND_CORS_ORIGINS:-}
       DB_HOST: db
       DB_PORT: 3306
       MARIADB_DATABASE: ${MARIADB_DATABASE}
       MARIADB_USER: ${MARIADB_USER}
       MARIADB_PASSWORD: ${MARIADB_PASSWORD}
     ports:
-      - "${HOST:-127.0.0.1}:${PORT:-8000}:${PORT:-8000}"
+      - "${BACKEND_HOST:-127.0.0.1}:${BACKEND_PORT}:${BACKEND_PORT}"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ['BACKEND_PORT'] + '/api/health', timeout=3).close()"
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?Set NEXT_PUBLIC_API_URL in .env}
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      PORT: ${FRONTEND_PORT:?Set FRONTEND_PORT in .env}
+    ports:
+      - "${FRONTEND_HOST:-127.0.0.1}:${FRONTEND_PORT}:${FRONTEND_PORT}"
 
 volumes:
   mariadb_data:

@@ -14,9 +14,9 @@ class Settings(BaseSettings):
         hide_input_in_errors=True,
     )
 
-    host: str = Field(default="127.0.0.1", min_length=1)
-    port: int = Field(default=8000, ge=1, le=65535)
-    cors_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
+    backend_host: str = Field(default="127.0.0.1", min_length=1)
+    backend_port: int = Field(default=8000, ge=1, le=65535)
+    backend_cors_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
 
     db_host: str = Field(default="127.0.0.1", min_length=1)
     db_port: int = Field(default=3306, ge=1, le=65535)
