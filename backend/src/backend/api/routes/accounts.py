@@ -1,10 +1,12 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter
 
+from backend.api.dependencies import Database
 from backend.api.schemas.accounts import AccountResponse
+from backend.api.services import accounts
 
 router = APIRouter(prefix="/accounts", tags=["Accounts"])
 
 
 @router.get("", response_model=list[AccountResponse])
-def list_accounts():
-    raise HTTPException(status_code=status.HTTP_501_NOT_IMPLEMENTED)
+def list_accounts(db: Database):
+    return accounts.get_accounts(db)
