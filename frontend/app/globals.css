@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  button:enabled, select { cursor: pointer; }
+  button:disabled { @apply cursor-not-allowed opacity-50; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-ink; }
+  dialog { @apply m-auto bg-surface text-ink rounded-panel; }
+  dialog::backdrop { background: var(--color-veil); }
+  html:has(dialog[open]) { overflow: hidden; }
+}
+
+@layer components {
+  .page-width { @apply mx-auto w-full max-w-page px-5 sm:px-10; }
+  .label { @apply font-mono text-label uppercase tracking-label text-muted; }
+  .button { @apply inline-flex min-h-control items-center justify-center gap-2 rounded-control px-5 text-sm font-medium transition-colors; }
+  .primary { @apply bg-ink text-inverse hover:opacity-85; }
+  .secondary { @apply border border-line hover:bg-subtle; }
+  .icon-button { @apply inline-grid size-10 shrink-0 place-items-center rounded-control text-muted hover:bg-subtle hover:text-ink; }
+  .field { @apply mt-2 block min-h-control w-full min-w-0 rounded-control border border-line bg-surface px-3 py-2 text-base text-ink placeholder:text-muted focus:border-ink; }
+}
