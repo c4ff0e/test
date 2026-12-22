@@ -1,8 +1,9 @@
-FROM node:24-alpine
+FROM node:24-slim
 WORKDIR /app
-COPY package*.json ./
-RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
+COPY package.json package-lock.json ./
+RUN npm ci
 COPY . .
+ARG NEXT_PUBLIC_API_URL
+ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL} NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
-EXPOSE 3000
 CMD ["npm", "start", "--", "--hostname", "0.0.0.0"]
