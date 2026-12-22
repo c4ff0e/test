@@ -24,13 +24,16 @@ services:
       db:
         condition: service_healthy
     environment:
+      HOST: 0.0.0.0
+      PORT: ${PORT:-8000}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
       DB_HOST: db
       DB_PORT: 3306
       MARIADB_DATABASE: ${MARIADB_DATABASE}
       MARIADB_USER: ${MARIADB_USER}
       MARIADB_PASSWORD: ${MARIADB_PASSWORD}
     ports:
-      - "127.0.0.1:8000:8000"
+      - "${HOST:-127.0.0.1}:${PORT:-8000}:${PORT:-8000}"
 
 volumes:
   mariadb_data:
