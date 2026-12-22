@@ -6,7 +6,7 @@ export type Expense = components["schemas"]["ExpenseResponse"];
 export type ExpenseInput = components["schemas"]["ExpenseInput"];
 
 const client = createClient<paths>({
-  baseUrl: process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000",
+  baseUrl: process.env.NEXT_PUBLIC_API_URL,
   cache: "no-store",
 });
 

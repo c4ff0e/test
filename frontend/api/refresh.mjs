@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
+import { apiUrl } from "./env.cjs";
 
-const origin = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-const response = await fetch(new URL("/openapi.json", origin));
+const response = await fetch(new URL("/openapi.json", apiUrl));
 if (!response.ok) throw new Error(`OpenAPI: HTTP ${response.status}`);
 const schema = await response.json();
 if (!schema.openapi || !schema.paths) throw new Error("Expected an OpenAPI document");
