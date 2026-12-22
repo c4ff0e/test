@@ -1,12 +1,11 @@
-import os
-
 from alembic import context
 from sqlalchemy import create_engine, pool
 
 from backend.db.models import Base
+from backend.env import settings
 
 
-url = os.environ["DATABASE_URL"]
+url = settings.sqlalchemy_url
 
 if context.is_offline_mode():
     context.configure(url=url, target_metadata=Base.metadata, literal_binds=True)
